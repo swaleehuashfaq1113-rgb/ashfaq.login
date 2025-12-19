@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Fun.ashfaq</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #8b0000, #ff0000);
+      font-family: 'Arial', sans-serif;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      animation: dangerFlash 1.5s infinite;
+    }
+
+    @keyframes dangerFlash {
+      0%, 100% { background: #8b0000; }
+      50% { background: #ff0000; }
+    }
+
+    .login-box {
+      background: rgba(0, 0, 0, 0.7);
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 20px red;
+      width: 300px;
+      text-align: center;
+    }
+
+    h2 {
+      color: red;
+      animation: blink 1s infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    input {
+      width: 90%;
+      padding: 10px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 5px;
+    }
+    button {
+      padding: 10px 20px;
+      background: red;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .warning {
+      color: yellow;
+      margin-top: 10px;
+      font-size: 12px;
+      animation: blink 1s infinite;
+      font-size:19px;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-box">
+    <h2>⚠️ DANGER ZONE ⚠️</h2>
+    <input type="text" id="username" placeholder="Enter your name" />
+    <input type="password" id="password" placeholder="Enter your password" />
+    <button onclick="saveInfo()">ENTER</button>
+    <p class="warning">Your actions are being watched 👁️</p>
+  </div>
+
+  <script>
+    function saveInfo() {
+      const user = document.getElementById("username").value;
+      const pass = document.getElementById("password").value;
+
+      if (user && pass) {
+        localStorage.setItem("dangerUser", user);
+        localStorage.setItem("dangerPass", pass);
+        alert("Access logged (for demo). Welcome, " + user + "!");
+      } else {
+        alert("Fill all fields!");
+      }
+    }
+  </script>
+</body>
+</html>
